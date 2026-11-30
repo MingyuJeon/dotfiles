@@ -83,25 +83,5 @@ if [[ -n "$update_badge" ]]; then
   line1+="${update_badge}"
 fi
 
-# --- Build Line 2: ccusage only ---
-line2=""
-ccusage_rc=1
-if command -v ccusage >/dev/null 2>&1; then
-  ccusage_out=$(echo "$input" | ccusage statusline --offline 2>/dev/null)
-  ccusage_rc=$?
-else
-  ccusage_out=$(echo "$input" | npx --yes ccusage statusline --offline 2>/dev/null)
-  ccusage_rc=$?
-fi
-
-if [[ $ccusage_rc -eq 0 ]] && [[ -n "$ccusage_out" ]] && [[ "$ccusage_out" != *"❌"* ]] && [[ "$ccusage_out" != *"Invalid"* ]]; then
-  # Strip model name prefix and 🧠 token count section
-  line2=$(echo "$ccusage_out" | sed 's/^[^|]*| //' | sed 's/ | 🧠[^|]*//')
-fi
-
 # --- Output ---
-printf "%s" "$line1"
-if [[ -n "$line2" ]]; then
-  printf "\n%s" "$line2"
-fi
-printf "\n"
+printf "%s\n" "$line1"
