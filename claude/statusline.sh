@@ -1,7 +1,6 @@
 #!/bin/zsh
 # Claude Code statusLine command
-# Line 1: dir, branch, model, context %
-# Line 2: ccusage (cost, billing reset)
+# One line: dir, branch, model, context %
 
 export PATH="$HOME/.nvm/versions/node/v22.16.0/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:$PATH"
 
